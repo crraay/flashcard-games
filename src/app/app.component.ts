@@ -28,6 +28,8 @@ export class AppComponent {
     this.showMainNav =
       path === '' ||
       path === '/' ||
-      path === '/games/select';
+      path === '/games/select' ||
+      /^\/stories\/[^/]+\/select$/.test(path) ||
+      /^\/sight-word-sets\/[^/]+\/select$/.test(path);
   }
 }

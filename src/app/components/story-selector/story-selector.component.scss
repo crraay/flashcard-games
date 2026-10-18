@@ -1,32 +1,10 @@
 .story-selector-container {
-  padding: 2rem;
+  padding: 0.75rem 1.5rem 1.5rem;
   max-width: 1400px;
   margin: 0 auto;
   position: relative;
   min-height: 100vh;
   background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-  padding-top: 5rem;
-
-  .header-section {
-    text-align: center;
-    margin-bottom: 3rem;
-
-    h1 {
-      color: #2c3e50;
-      font-size: 3rem;
-      margin-bottom: 0.75rem;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    }
-
-    .instruction {
-      color: #5a6c7d;
-      font-size: 1.2rem;
-      margin-bottom: 1.5rem;
-      font-weight: 400;
-    }
-  }
 }
 
 .back-button {
@@ -272,20 +250,7 @@
 
 @media (max-width: 768px) {
   .story-selector-container {
-    padding: 1rem;
-    padding-top: 4rem;
-
-    .header-section {
-      margin-bottom: 2rem;
-
-      h1 {
-        font-size: 2rem;
-      }
-
-      .instruction {
-        font-size: 1rem;
-      }
-    }
+    padding: 0.5rem 1rem 1rem;
   }
 
   .stories-grid {
