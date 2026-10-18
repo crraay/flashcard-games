@@ -23,6 +23,10 @@ import { SightWordsComponent } from './games/sight-words/sight-words.component';
 export const routes: Routes = [
   {
     path: '',
+    component: FlashcardSetSelectorComponent
+  },
+  {
+    path: 'games/select',
     component: GameSelectorComponent
   },
   {
@@ -35,7 +39,8 @@ export const routes: Routes = [
   },
   {
     path: 'sets/:gameId/select',
-    component: FlashcardSetSelectorComponent
+    redirectTo: '',
+    pathMatch: 'full'
   },
   {
     path: 'stories/:gameId/select',

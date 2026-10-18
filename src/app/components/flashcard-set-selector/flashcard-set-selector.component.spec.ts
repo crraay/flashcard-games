@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ActivatedRoute, provideRouter } from '@angular/router';
 
 import { FlashcardSetSelectorComponent } from './flashcard-set-selector.component';
 
@@ -8,7 +9,14 @@ describe('FlashcardSetSelectorComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [FlashcardSetSelectorComponent]
+      imports: [FlashcardSetSelectorComponent],
+      providers: [
+        provideRouter([]),
+        {
+          provide: ActivatedRoute,
+          useValue: { snapshot: { queryParams: {} } }
+        }
+      ]
     })
     .compileComponents();
 

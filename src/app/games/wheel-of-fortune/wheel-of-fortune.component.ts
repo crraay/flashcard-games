@@ -4,6 +4,7 @@ import { FlashcardService } from '../../services/flashcard.service';
 import { PrizeService } from '../../services/prize.service';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
+import { navigateToGameSelector } from '../../utils/navigation.util';
 import { HighlightedCaptionComponent } from '../../components/highlighted-caption/highlighted-caption.component';
 
 interface WheelAction {
@@ -291,11 +292,7 @@ export class WheelOfFortuneComponent implements OnInit, OnDestroy {
   }
 
   goBack(): void {
-    if (this.gameId) {
-      this.router.navigate(['/sets', this.gameId, 'select']);
-    } else {
-      this.router.navigate(['/']);
-    }
+    navigateToGameSelector(this.router, this.selectedSets.map(s => s.id));
   }
 
   private assignSectorColors(sectors: WheelSector[]): WheelSector[] {

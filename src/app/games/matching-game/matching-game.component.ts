@@ -3,6 +3,7 @@ import { FlashcardSet, Flashcard } from '../../models';
 import { FlashcardService } from '../../services/flashcard.service';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
+import { navigateToGameSelector } from '../../utils/navigation.util';
 import { GameCompletionComponent } from '../../components/game-completion/game-completion.component';
 import { HighlightedCaptionComponent } from '../../components/highlighted-caption/highlighted-caption.component';
 
@@ -231,11 +232,6 @@ export class MatchingGameComponent implements OnInit {
   }
 
   goBack(): void {
-    // Navigate back to flashcard set selector for the current game
-    if (this.gameId) {
-      this.router.navigate(['/sets', this.gameId, 'select']);
-    } else {
-      this.router.navigate(['/']);
-    }
+    navigateToGameSelector(this.router, this.selectedSets.map(s => s.id));
   }
 }

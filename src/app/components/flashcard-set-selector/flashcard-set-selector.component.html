@@ -1,11 +1,7 @@
 <div class="flashcard-set-selector-container">
-  <button class="back-button" (click)="goBack()" type="button">
-    ← Back to Games
-  </button>
-
-  <div class="header-section">
+  <div class="header-section fg-selector-header">
     <h1>Choose Flashcard Sets</h1>
-    <p class="instruction">Select one or more flashcard sets to use in the game</p>
+    <p class="instruction">Select one or more flashcard sets, then choose a game</p>
   </div>
 
   <div class="sets-grid">
@@ -38,10 +34,10 @@
   <div class="actions">
     <button
       class="start-game-button"
-      (click)="startGame()"
+      (click)="continueToGames()"
       [disabled]="selectedSetIds.length === 0"
       type="button">
-      <span class="button-text">Start Game</span>
+      <span class="button-text">Choose a Game</span>
       <span class="button-icon" *ngIf="selectedSetIds.length > 0">→</span>
     </button>
   </div>

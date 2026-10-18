@@ -54,6 +54,11 @@ export class SightWordSetSelectorComponent implements OnInit {
   }
 
   goBack(): void {
-    this.router.navigate(['/']);
+    const sets = this.route.snapshot.queryParams['sets'];
+    if (sets) {
+      this.router.navigate(['/games/select'], { queryParams: { sets } });
+    } else {
+      this.router.navigate(['/']);
+    }
   }
 }

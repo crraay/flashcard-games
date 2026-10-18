@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
+import { parseSetsQueryParam } from '../../utils/navigation.util';
 import { CommonModule } from '@angular/common';
 import { GamePlayHistoryService } from '../../services/game-play-history.service';
 
@@ -107,31 +108,42 @@ export class GameSelectorComponent implements OnInit {
   ];
 
   games: Game[] = [];
+  setsParam = '';
 
   constructor(
     private router: Router,
+    private route: ActivatedRoute,
     private gamePlayHistory: GamePlayHistoryService
   ) {}
 
   ngOnInit(): void {
+    const setIds = parseSetsQueryParam(this.route.snapshot.queryParams['sets']);
+    if (setIds.length === 0) {
+      this.router.navigate(['/']);
+      return;
+    }
+    this.setsParam = setIds.join(',');
     this.games = this.sortGamesByLastPlayed(this.catalog);
   }
 
   selectGame(game: Game): void {
     this.gamePlayHistory.recordGameClick(game.id);
+    const queryParams = { sets: this.setsParam };
     if (game.id === 'build-a-story') {
-      this.router.navigate(['/stories', game.id, 'select']);
+      this.router.navigate(['/stories', game.id, 'select'], { queryParams });
       return;
     }
     if (game.id === 'sight-words') {
-      this.router.navigate(['/sight-word-sets', game.id, 'select']);
+      this.router.navigate(['/sight-word-sets', game.id, 'select'], { queryParams });
       return;
     }
-    this.router.navigate(['/sets', game.id, 'select']);
+    this.router.navigate(['/games', game.id], { queryParams });
   }
 
   goBack(): void {
-    this.router.navigate(['/']);
+    this.router.navigate(['/'], {
+      queryParams: { sets: this.setsParam }
+    });
   }
 
   private sortGamesByLastPlayed(games: Game[]): Game[] {

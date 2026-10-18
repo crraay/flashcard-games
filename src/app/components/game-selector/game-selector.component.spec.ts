@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter, Router } from '@angular/router';
+import { ActivatedRoute, provideRouter, Router } from '@angular/router';
 
 import { GameSelectorComponent } from './game-selector.component';
 import { GamePlayHistoryService } from '../../services/game-play-history.service';
@@ -18,7 +18,13 @@ describe('GameSelectorComponent', () => {
       imports: [GameSelectorComponent],
       providers: [
         provideRouter([]),
-        { provide: GamePlayHistoryService, useValue: gamePlayHistory }
+        { provide: GamePlayHistoryService, useValue: gamePlayHistory },
+        {
+          provide: ActivatedRoute,
+          useValue: {
+            snapshot: { queryParams: { sets: 'set1' } }
+          }
+        }
       ]
     })
     .compileComponents();
@@ -66,7 +72,9 @@ describe('GameSelectorComponent', () => {
     component.selectGame(game);
 
     expect(gamePlayHistory.recordGameClick).toHaveBeenCalledWith(game.id);
-    expect(router.navigate).toHaveBeenCalledWith(['/sets', game.id, 'select']);
+    expect(router.navigate).toHaveBeenCalledWith(['/games', game.id], {
+      queryParams: { sets: 'set1' }
+    });
   });
 
   it('should navigate to story selector for build-a-story', () => {
@@ -76,7 +84,9 @@ describe('GameSelectorComponent', () => {
     component.selectGame(game!);
 
     expect(gamePlayHistory.recordGameClick).toHaveBeenCalledWith('build-a-story');
-    expect(router.navigate).toHaveBeenCalledWith(['/stories', 'build-a-story', 'select']);
+    expect(router.navigate).toHaveBeenCalledWith(['/stories', 'build-a-story', 'select'], {
+      queryParams: { sets: 'set1' }
+    });
   });
 
   it('should navigate to sight word set selector for sight-words', () => {
@@ -86,6 +96,8 @@ describe('GameSelectorComponent', () => {
     component.selectGame(game!);
 
     expect(gamePlayHistory.recordGameClick).toHaveBeenCalledWith('sight-words');
-    expect(router.navigate).toHaveBeenCalledWith(['/sight-word-sets', 'sight-words', 'select']);
+    expect(router.navigate).toHaveBeenCalledWith(['/sight-word-sets', 'sight-words', 'select'], {
+      queryParams: { sets: 'set1' }
+    });
   });
 });
