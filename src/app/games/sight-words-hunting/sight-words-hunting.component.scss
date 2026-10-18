@@ -1,0 +1,320 @@
+:host {
+  display: block;
+  height: 100vh;
+  max-height: 100vh;
+  overflow: hidden;
+}
+
+.hunting-container {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: min(1400px, 98vw);
+  max-width: none;
+  height: 100%;
+  max-height: 100%;
+  margin: 0 auto;
+  padding: 4.25rem 0.75rem 0.75rem;
+  overflow: hidden;
+}
+
+.back-button {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.5rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  background: #4a90e2;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: #357abd;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.game-header {
+  flex-shrink: 0;
+  text-align: center;
+  margin-bottom: 0.65rem;
+}
+
+.game-title {
+  color: #bf360c;
+  font-size: 1.65rem;
+  margin-bottom: 0.35rem;
+  font-weight: bold;
+}
+
+.game-stats {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.stat {
+  padding: 0.5rem 1rem;
+  background: #fbe9e7;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #333;
+}
+
+.game-layout {
+  display: flex;
+  flex: 1;
+  gap: 1.25rem;
+  align-items: stretch;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.pool-section {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.instructions {
+  flex-shrink: 0;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #444;
+  margin: 0 0 0.5rem;
+}
+
+.word-pool {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  padding: 1rem;
+  background: #fafafa;
+  border: 3px dashed #ffccbc;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.pool-word {
+  position: absolute;
+  margin: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  transform-origin: center center;
+
+  &--found {
+    cursor: default;
+    padding: 0;
+  }
+  transition: filter 0.2s ease;
+  z-index: 1;
+
+  &:disabled {
+    cursor: default;
+    z-index: 2;
+  }
+
+  &--plain {
+    padding: 0.25rem 0.35rem;
+    font-weight: 700;
+    color: #333;
+
+    &:hover:not(:disabled) {
+      color: #bf360c;
+    }
+  }
+}
+
+.pool-word-text {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.miss-emoji {
+  position: absolute;
+  top: -1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.25rem;
+  pointer-events: none;
+}
+
+.legend-sidebar {
+  flex: 0 0 280px;
+  max-height: 100%;
+  padding: 1rem;
+  background: #fff;
+  border: 2px solid #ffab91;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  overflow-y: auto;
+}
+
+.legend-title {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #bf360c;
+  text-align: center;
+}
+
+.legend-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.legend-row {
+  display: grid;
+  grid-template-columns: 1.25rem 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+
+  &--complete .legend-check {
+    color: #2e7d32;
+    font-weight: bold;
+  }
+}
+
+.legend-check {
+  font-size: 1.1rem;
+  min-width: 1.25rem;
+  text-align: center;
+}
+
+.legend-count {
+  font-weight: bold;
+  font-size: 0.95rem;
+  color: #555;
+  min-width: 2.5rem;
+  text-align: right;
+}
+
+// Shape badge: background clipped to shape, sized to fit the word
+.shape-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.15;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  background: var(--shape-bg);
+}
+
+.legend-badge {
+  justify-self: center;
+  font-size: 1.05rem;
+}
+
+.pool-word .shape-badge {
+  font-size: 1em;
+}
+
+.shape-0 {
+  --shape-bg: #ec407a;
+  aspect-ratio: 1.08 / 1;
+  min-height: 2.1em;
+  clip-path: polygon(
+    50% 92%,
+    14% 66%,
+    5% 44%,
+    5% 28%,
+    13% 12%,
+    26% 5%,
+    38% 8%,
+    50% 24%,
+    62% 8%,
+    74% 5%,
+    87% 12%,
+    95% 28%,
+    95% 44%,
+    86% 66%
+  );
+}
+
+.shape-1 {
+  --shape-bg: #ffb300;
+  aspect-ratio: 1 / 1;
+  clip-path: polygon(
+    50% 4%,
+    62.5% 32.8%,
+    93.7% 35.8%,
+    70.2% 56.6%,
+    77% 87.2%,
+    50% 71.3%,
+    23% 87.2%,
+    29.8% 56.6%,
+    6.3% 35.8%,
+    37.5% 32.8%
+  );
+}
+
+.shape-2 {
+  --shape-bg: #43a047;
+  clip-path: polygon(50% 6%, 6% 94%, 94% 94%);
+}
+
+.shape-3 {
+  --shape-bg: #1e88e5;
+  border-radius: 999px;
+  clip-path: none;
+}
+
+.shape-4 {
+  --shape-bg: #8e24aa;
+  clip-path: polygon(50% 6%, 94% 50%, 50% 94%, 6% 50%);
+}
+
+.shape-5 {
+  --shape-bg: #00897b;
+  clip-path: polygon(28% 4%, 72% 4%, 96% 50%, 72% 96%, 28% 96%, 4% 50%);
+}
+
+@media (max-width: 768px) {
+  .hunting-container {
+    padding: 4rem 0.5rem 0.5rem;
+  }
+
+  .game-layout {
+    flex-direction: column;
+  }
+
+  .legend-sidebar {
+    flex: 0 0 auto;
+    width: 100%;
+    max-height: 9rem;
+  }
+
+  .back-button {
+    font-size: 0.95rem;
+    padding: 0.6rem 1rem;
+  }
+}

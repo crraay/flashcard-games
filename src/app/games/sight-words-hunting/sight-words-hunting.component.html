@@ -1,0 +1,68 @@
+<div class="hunting-container">
+  <button class="back-button" (click)="goBack()" type="button">
+    ← Back to Set Selection
+  </button>
+
+  <div *ngIf="selectedSet && !gameComplete" class="game-header">
+    <h2 class="game-title">Sight Words Hunting</h2>
+    <div class="game-stats">
+      <span class="stat">{{ selectedSet.name }}</span>
+    </div>
+  </div>
+
+  <fg-game-completion
+    *ngIf="gameComplete"
+    title="🎉 Game Complete! 🎉"
+    [message]="getCompletionMessage()"
+    (restart)="restartGame()">
+  </fg-game-completion>
+
+  <div *ngIf="selectedSet && !gameComplete" class="game-layout">
+    <div class="pool-section">
+      <p class="instructions">Tap the sight words hidden in the pool!</p>
+      <div #wordPool class="word-pool" role="group" aria-label="Word pool">
+        <button
+          *ngFor="let word of pool"
+          type="button"
+          class="pool-word"
+          [class.pool-word--plain]="!word.found"
+          [class.pool-word--found]="word.found"
+          [style.left]="poolWordLeft(word)"
+          [style.top]="poolWordTop(word)"
+          [style.font-size.rem]="word.fontSizeRem"
+          [style.transform]="poolWordTransform(word)"
+          [disabled]="word.found"
+          (click)="onWordClick(word)">
+          <span *ngIf="!word.found" class="pool-word-text">{{ word.display }}</span>
+          <span
+            *ngIf="word.found"
+            class="shape-badge pool-shape-badge"
+            [ngClass]="shapeClass(shapeIndexForPoolWord(word))"
+            [ngStyle]="shapeSizeStyle(word.display, shapeIndexForPoolWord(word))">
+            {{ word.display }}
+          </span>
+          <span class="miss-emoji" *ngIf="missPoolId === word.id">😢</span>
+        </button>
+      </div>
+    </div>
+
+    <aside class="legend-sidebar" aria-label="Sight words to find">
+      <h3 class="legend-title">Find these words</h3>
+      <ul class="legend-list">
+        <li
+          *ngFor="let item of progress"
+          class="legend-row"
+          [class.legend-row--complete]="isProgressComplete(item)">
+          <span class="legend-check" aria-hidden="true">{{ isProgressComplete(item) ? '✓' : '' }}</span>
+          <span
+            class="shape-badge legend-badge"
+            [ngClass]="shapeClass(item.shapeIndex)"
+            [ngStyle]="shapeSizeStyle(item.display, item.shapeIndex)">
+            {{ item.display }}
+          </span>
+          <span class="legend-count">{{ item.foundCount }}/{{ item.totalCount }}</span>
+        </li>
+      </ul>
+    </aside>
+  </div>
+</div>

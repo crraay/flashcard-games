@@ -104,6 +104,12 @@ export class GameSelectorComponent implements OnInit {
       name: 'Sight Words',
       description: 'Find the sight words in each sentence',
       imagePath: 'images/games/sight-words.png'
+    },
+    {
+      id: 'sight-words-hunting',
+      name: 'Sight Words Hunting',
+      description: 'Hunt for sight words hidden among other words in the pool',
+      imagePath: 'images/games/sight-words-hunting.png'
     }
   ];
 
@@ -133,7 +139,7 @@ export class GameSelectorComponent implements OnInit {
       this.router.navigate(['/stories', game.id, 'select'], { queryParams });
       return;
     }
-    if (game.id === 'sight-words') {
+    if (game.id === 'sight-words' || game.id === 'sight-words-hunting') {
       this.router.navigate(['/sight-word-sets', game.id, 'select'], { queryParams });
       return;
     }

@@ -62,7 +62,8 @@ describe('GameSelectorComponent', () => {
       'bucket-sorting',
       'wheel-of-fortune',
       'build-a-story',
-      'sight-words'
+      'sight-words',
+      'sight-words-hunting'
     ]);
   });
 
@@ -97,6 +98,18 @@ describe('GameSelectorComponent', () => {
 
     expect(gamePlayHistory.recordGameClick).toHaveBeenCalledWith('sight-words');
     expect(router.navigate).toHaveBeenCalledWith(['/sight-word-sets', 'sight-words', 'select'], {
+      queryParams: { sets: 'set1' }
+    });
+  });
+
+  it('should navigate to sight word set selector for sight-words-hunting', () => {
+    const game = component.games.find(g => g.id === 'sight-words-hunting');
+    expect(game).toBeTruthy();
+
+    component.selectGame(game!);
+
+    expect(gamePlayHistory.recordGameClick).toHaveBeenCalledWith('sight-words-hunting');
+    expect(router.navigate).toHaveBeenCalledWith(['/sight-word-sets', 'sight-words-hunting', 'select'], {
       queryParams: { sets: 'set1' }
     });
   });

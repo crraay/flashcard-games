@@ -5,7 +5,12 @@
 
   <div class="header-section fg-selector-header">
     <h1>Choose a Sight Words Set</h1>
-    <p class="instruction">Select one set to find the sight words in each sentence</p>
+    <p class="instruction" *ngIf="gameId === 'sight-words-hunting'">
+      Select one set to hunt for sight words in the word pool
+    </p>
+    <p class="instruction" *ngIf="gameId !== 'sight-words-hunting'">
+      Select one set to find the sight words in each sentence
+    </p>
   </div>
 
   <div class="sets-grid">
