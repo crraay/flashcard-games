@@ -2625,6 +2625,78 @@ export class FlashcardService {
       id: '505',
       caption: 'Baby',
       imageUrl: 'images/flashcards/505-baby.png'
+    },
+
+    // Halloween
+    {
+      id: '506',
+      caption: 'Ghost',
+      imageUrl: 'images/flashcards/506-ghost.png'
+    },
+    {
+      id: '507',
+      caption: 'Witch',
+      imageUrl: 'images/flashcards/507-witch.png'
+    },
+    {
+      id: '508',
+      caption: 'Mummy',
+      imageUrl: 'images/flashcards/508-mummy.png'
+    },
+    {
+      id: '509',
+      caption: 'Monster',
+      imageUrl: 'images/flashcards/509-monster.png'
+    },
+    {
+      id: '510',
+      caption: 'Zombie',
+      imageUrl: 'images/flashcards/510-zombie.png'
+    },
+    {
+      id: '511',
+      caption: 'Pirate',
+      imageUrl: 'images/flashcards/511-pirate.png'
+    },
+    {
+      id: '512',
+      caption: 'Trick or treat',
+      imageUrl: 'images/flashcards/512-trick-or-treat.png'
+    },
+    {
+      id: '513',
+      caption: 'Witch hat',
+      imageUrl: 'images/flashcards/513-witch-hat.png'
+    },
+    {
+      id: '514',
+      caption: 'Wizard',
+      imageUrl: 'images/flashcards/514-wizard.png'
+    },
+    {
+      id: '515',
+      caption: 'Skeleton',
+      imageUrl: 'images/flashcards/515-skeleton.png'
+    },
+    {
+      id: '516',
+      caption: 'Candy basket',
+      imageUrl: 'images/flashcards/516-candy-basket.png'
+    },
+    {
+      id: '517',
+      caption: 'Costume',
+      imageUrl: 'images/flashcards/517-costume.png'
+    },
+    {
+      id: '518',
+      caption: 'Spider',
+      imageUrl: 'images/flashcards/518-spider.png'
+    },
+    {
+      id: '519',
+      caption: 'Bat',
+      imageUrl: 'images/flashcards/519-bat.png'
     }
   ];
 
@@ -3122,6 +3194,12 @@ export class FlashcardService {
       name: 'My Family',
       description: 'Family members vocabulary',
       flashcardIds: ['498', '499', '500', '501', '502', '503', '504', '505']
+    },
+    {
+      id: 'set76',
+      name: 'Halloween',
+      description: 'Halloween vocabulary and characters',
+      flashcardIds: ['408', '506', '507', '508', '509', '510', '511', '512', '513', '514', '135', '515', '516', '517', '518', '519']
     },
     // {
     //   id: 'set18',
