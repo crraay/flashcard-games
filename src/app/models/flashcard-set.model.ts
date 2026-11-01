@@ -4,5 +4,6 @@ export interface FlashcardSet {
   description: string;
   flashcardIds: string[];
   highlightPatterns?: string[];
+  tags?: string[];
 }
 

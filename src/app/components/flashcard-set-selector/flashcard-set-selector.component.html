@@ -4,9 +4,32 @@
     <p class="instruction">Select one or more flashcard sets, then choose a game</p>
   </div>
 
+  <div class="tag-filter-section" *ngIf="availableTags.length > 0">
+    <span class="tag-filter-label">Filter by tag</span>
+    <div class="tag-filter-chips">
+      <button
+        *ngFor="let tag of availableTags"
+        type="button"
+        class="filter-chip"
+        [class.active]="isFilterTagActive(tag)"
+        (click)="toggleFilterTag(tag)">
+        {{ formatTagLabel(tag) }}
+      </button>
+      <button
+        *ngIf="selectedFilterTags.length > 0"
+        type="button"
+        class="filter-chip filter-chip-clear"
+        (click)="clearFilters()">
+        Clear filters
+      </button>
+    </div>
+  </div>
+
+  <p *ngIf="filteredSets.length === 0" class="no-sets-message">No sets match the selected tags.</p>
+
   <div class="sets-grid">
     <div
-      *ngFor="let set of sets"
+      *ngFor="let set of filteredSets"
       [class]="'set-card set-' + set.id"
       [class.selected]="isSetSelected(set.id)"
       (click)="toggleSet(set.id)">
@@ -23,6 +46,9 @@
       <div class="set-content">
         <h2>{{ set.name }}</h2>
         <p>{{ set.description }}</p>
+        <div class="set-tags" *ngIf="displayTagsForSet(set).length > 0">
+          <span *ngFor="let tag of displayTagsForSet(set)" class="set-tag-badge">{{ formatTagLabel(tag) }}</span>
+        </div>
         <div class="card-count-badge">
           <span class="count-icon">📚</span>
           <span class="count-text">{{ set.flashcardIds.length }} {{ set.flashcardIds.length === 1 ? 'card' : 'cards' }}</span>

@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Flashcard, FlashcardSet } from '../models';
+import { inferFlashcardSetTags } from '../utils/flashcard-set-tags.util';
 
 const PLACEHOLDER_IMAGE_URL = 'https://via.placeholder.com/512x512?text=Flashcard';
 
@@ -3424,7 +3425,11 @@ export class FlashcardService {
     if (allSet) {
       sets.push(allSet);
     }
-    return sets;
+    return sets.map(set => ({
+      ...set,
+      flashcardIds: [...set.flashcardIds],
+      tags: inferFlashcardSetTags(set),
+    }));
   }
 
   getFlashcardsBySetId(setId: string): Flashcard[] {
