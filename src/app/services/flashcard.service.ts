@@ -2772,6 +2772,76 @@ export class FlashcardService {
       id: '534',
       caption: 'play games',
       imageUrl: 'images/flashcards/534-play-games.png'
+    },
+    {
+      id: '535',
+      caption: 'chips',
+      imageUrl: 'images/flashcards/535-chips.png'
+    },
+    {
+      id: '536',
+      caption: 'chest',
+      imageUrl: 'images/flashcards/536-chest.png'
+    },
+    {
+      id: '537',
+      caption: 'lunch',
+      imageUrl: 'images/flashcards/537-lunch.png'
+    },
+    {
+      id: '538',
+      caption: 'beach',
+      imageUrl: 'images/flashcards/538-beach.png'
+    },
+    {
+      id: '539',
+      caption: 'cheese',
+      imageUrl: 'images/flashcards/539-cheese.png'
+    },
+    {
+      id: '540',
+      caption: 'cherry',
+      imageUrl: 'images/flashcards/540-cherry.png'
+    },
+    {
+      id: '541',
+      caption: 'chocolate',
+      imageUrl: 'images/flashcards/541-chocolate.png'
+    },
+    {
+      id: '542',
+      caption: 'sheep',
+      imageUrl: 'images/flashcards/542-sheep.png'
+    },
+    {
+      id: '543',
+      caption: 'shop',
+      imageUrl: 'images/flashcards/543-shop.png'
+    },
+    {
+      id: '544',
+      caption: 'fresh',
+      imageUrl: 'images/flashcards/544-fresh.png'
+    },
+    {
+      id: '545',
+      caption: 'fish',
+      imageUrl: 'images/flashcards/545-fish.png'
+    },
+    {
+      id: '546',
+      caption: 'shark',
+      imageUrl: 'images/flashcards/546-shark.png'
+    },
+    {
+      id: '547',
+      caption: 'shell',
+      imageUrl: 'images/flashcards/547-shell.png'
+    },
+    {
+      id: '548',
+      caption: 'ship',
+      imageUrl: 'images/flashcards/548-ship.png'
     }
   ];
 
@@ -3302,6 +3372,20 @@ export class FlashcardService {
       name: 'Project: Technology',
       description: 'Review vocab – devices, places, and technology activities',
       flashcardIds: ['526', '527', '32', '37', '528', '529', '530', '531', '532', '533', '534']
+    },
+    {
+      id: 'set81',
+      name: 'Consonant pattern: CH',
+      description: 'Words with the CH consonant pattern',
+      flashcardIds: ['535', '536', '537', '538', '539', '540', '541'],
+      highlightPatterns: ['CH']
+    },
+    {
+      id: 'set82',
+      name: 'Consonant pattern: SH',
+      description: 'Words with the SH consonant pattern',
+      flashcardIds: ['542', '543', '544', '545', '546', '547', '548'],
+      highlightPatterns: ['SH']
     },
     // {
     //   id: 'set18',
