@@ -26,6 +26,20 @@ export class SightWordService {
         'I give him a muffin.',
         'I want a muffin and a fizzy soda.'
       ]
+    },
+    {
+      id: 'sw-put-in',
+      name: 'put, in',
+      description: 'Sight words: put, in',
+      sightWords: ['put', 'in'],
+      sentences: ['I put them in a bag.']
+    },
+    {
+      id: 'sw-has-at',
+      name: 'has, at',
+      description: 'Sight words: has, at',
+      sightWords: ['has', 'at'],
+      sentences: ['She has lunch at the beach.']
     }
   ];
 
