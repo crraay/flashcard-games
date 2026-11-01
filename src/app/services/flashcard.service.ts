@@ -2697,6 +2697,81 @@ export class FlashcardService {
       id: '519',
       caption: 'Bat',
       imageUrl: 'images/flashcards/519-bat.png'
+    },
+    {
+      id: '520',
+      caption: 'cap',
+      imageUrl: 'images/flashcards/520-cap.png'
+    },
+    {
+      id: '521',
+      caption: 'doctor',
+      imageUrl: 'images/flashcards/521-doctor.png'
+    },
+    {
+      id: '522',
+      caption: 'picnic',
+      imageUrl: 'images/flashcards/522-picnic.png'
+    },
+    {
+      id: '523',
+      caption: 'kick',
+      imageUrl: 'images/flashcards/523-kick.png'
+    },
+    {
+      id: '524',
+      caption: 'key',
+      imageUrl: 'images/flashcards/524-key.png'
+    },
+    {
+      id: '525',
+      caption: 'jet',
+      imageUrl: 'images/flashcards/525-jet.png'
+    },
+    {
+      id: '526',
+      caption: 'TV',
+      imageUrl: 'images/flashcards/526-tv.png'
+    },
+    {
+      id: '527',
+      caption: 'phone',
+      imageUrl: 'images/flashcards/527-phone.png'
+    },
+    {
+      id: '528',
+      caption: 'in the house',
+      imageUrl: 'images/flashcards/528-in-the-house.png'
+    },
+    {
+      id: '529',
+      caption: 'at school',
+      imageUrl: 'images/flashcards/529-at-school.png'
+    },
+    {
+      id: '530',
+      caption: 'in the class',
+      imageUrl: 'images/flashcards/530-in-the-class.png'
+    },
+    {
+      id: '531',
+      caption: 'watch movies',
+      imageUrl: 'images/flashcards/531-watch-movies.png'
+    },
+    {
+      id: '532',
+      caption: 'make a phone call',
+      imageUrl: 'images/flashcards/532-make-a-phone-call.png'
+    },
+    {
+      id: '533',
+      caption: 'study online',
+      imageUrl: 'images/flashcards/533-study-online.png'
+    },
+    {
+      id: '534',
+      caption: 'play games',
+      imageUrl: 'images/flashcards/534-play-games.png'
     }
   ];
 
@@ -3200,6 +3275,33 @@ export class FlashcardService {
       name: 'Halloween',
       description: 'Halloween vocabulary and characters',
       flashcardIds: ['408', '506', '507', '508', '509', '510', '511', '512', '513', '514', '135', '515', '516', '517', '518', '519']
+    },
+    {
+      id: 'set77',
+      name: 'Letter Cc',
+      description: 'Letter name & sound: Cc – beginning, middle, and ending sounds',
+      flashcardIds: ['3', '520', '227', '521', '522'],
+      highlightPatterns: ['C']
+    },
+    {
+      id: 'set78',
+      name: 'Letter Kk',
+      description: 'Letter name & sound: Kk – beginning sounds',
+      flashcardIds: ['523', '49', '524', '434', '359'],
+      highlightPatterns: ['K']
+    },
+    {
+      id: 'set79',
+      name: 'Letter Ee',
+      description: 'Letter name & sound: Ee – short vowel examples',
+      flashcardIds: ['282', '328', '330', '329', '525'],
+      highlightPatterns: ['E']
+    },
+    {
+      id: 'set80',
+      name: 'Project: Technology',
+      description: 'Review vocab – devices, places, and technology activities',
+      flashcardIds: ['526', '527', '32', '37', '528', '529', '530', '531', '532', '533', '534']
     },
     // {
     //   id: 'set18',
