@@ -2970,6 +2970,80 @@ export class FlashcardService {
       id: '576',
       caption: 'write a letter to Santa',
       imageUrl: 'images/flashcards/576-write-a-letter-to-santa.png'
+    },
+
+    // Letter Rr words
+    {
+      id: '577',
+      caption: 'rabbit',
+      imageUrl: 'images/flashcards/577-rabbit.png'
+    },
+    {
+      id: '578',
+      caption: 'train',
+      imageUrl: 'images/flashcards/578-train.png'
+    },
+    {
+      id: '579',
+      caption: 'zero',
+      imageUrl: 'images/flashcards/579-zero.png'
+    },
+    {
+      id: '580',
+      caption: 'carrot',
+      imageUrl: 'images/flashcards/580-carrot.png'
+    },
+    // Letter Mm words
+    {
+      id: '581',
+      caption: 'market',
+      imageUrl: 'images/flashcards/581-market.png'
+    },
+    {
+      id: '582',
+      caption: 'man',
+      imageUrl: 'images/flashcards/582-man.png'
+    },
+    {
+      id: '583',
+      caption: 'camel',
+      imageUrl: 'images/flashcards/583-camel.png'
+    },
+    {
+      id: '584',
+      caption: 'stomp',
+      imageUrl: 'images/flashcards/584-stomp.png'
+    },
+    // Letter Hh words
+    {
+      id: '585',
+      caption: 'Hungry',
+      imageUrl: 'images/flashcards/585-hungry.png'
+    },
+    {
+      id: '586',
+      caption: 'hippo',
+      imageUrl: 'images/flashcards/586-hippo.png'
+    },
+    {
+      id: '587',
+      caption: 'Hamster',
+      imageUrl: 'images/flashcards/587-hamster.png'
+    },
+    {
+      id: '588',
+      caption: 'helicopter',
+      imageUrl: 'images/flashcards/588-helicopter.png'
+    },
+    {
+      id: '589',
+      caption: 'heart',
+      imageUrl: 'images/flashcards/589-heart.png'
+    },
+    {
+      id: '590',
+      caption: 'hat',
+      imageUrl: 'images/flashcards/590-hat.png'
     }
   ];
 
@@ -3537,6 +3611,29 @@ export class FlashcardService {
         '562', '479', '563', '564', '365', '565', '566', '567', '568', '113',
         '569', '570', '571', '572', '573', '574', '575', '576'
       ]
+    },
+    {
+      id: 'set86',
+      name: 'Letter Rr',
+      description: 'Letter name & sound intro: Rr – beginning, middle, and ending sounds',
+      flashcardIds: ['577', '10', '332', '326', '578', '579', '580', '6'],
+      highlightPatterns: ['R']
+    },
+    {
+      id: 'set87',
+      name: 'Letter Mm',
+      description: 'Letter name & sound intro: Mm – beginning, middle, and ending sounds',
+      flashcardIds: [
+        '478', '186', '581', '582', '26', '312', '583', '584', '232', '184', '324', '169'
+      ],
+      highlightPatterns: ['M']
+    },
+    {
+      id: 'set88',
+      name: 'Letter Hh',
+      description: 'Letter name & sound intro: Hh – beginning sounds',
+      flashcardIds: ['585', '586', '328', '587', '588', '589', '590'],
+      highlightPatterns: ['H']
     },
     // {
     //   id: 'set18',
