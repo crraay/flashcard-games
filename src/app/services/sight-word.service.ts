@@ -40,6 +40,17 @@ export class SightWordService {
       description: 'Sight words: has, at',
       sightWords: ['has', 'at'],
       sentences: ['She has lunch at the beach.']
+    },
+    {
+      id: 'sw-give-us-the',
+      name: 'give, us, the',
+      description: 'Sight words: give, us, the',
+      sightWords: ['give', 'us', 'the'],
+      sentences: [
+        'Give me a pen, please.',
+        'Give us the muffin.',
+        'Give us the book.'
+      ]
     }
   ];
 
