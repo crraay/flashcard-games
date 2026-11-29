@@ -2843,6 +2843,133 @@ export class FlashcardService {
       id: '548',
       caption: 'ship',
       imageUrl: 'images/flashcards/548-ship.png'
+    },
+    {
+      id: '549',
+      caption: 'that',
+      imageUrl: 'images/flashcards/549-that.png'
+    },
+    {
+      id: '550',
+      caption: 'this',
+      imageUrl: 'images/flashcards/550-this.png'
+    },
+    {
+      id: '551',
+      caption: 'three',
+      imageUrl: 'images/flashcards/551-three.png'
+    },
+    {
+      id: '552',
+      caption: 'bath',
+      imageUrl: 'images/flashcards/552-bath.png'
+    },
+    {
+      id: '556',
+      caption: 'math',
+      imageUrl: 'images/flashcards/556-math.png'
+    },
+    {
+      id: '557',
+      caption: 'white',
+      imageUrl: 'images/flashcards/557-white.png'
+    },
+    {
+      id: '558',
+      caption: 'wheat',
+      imageUrl: 'images/flashcards/558-wheat.png'
+    },
+    {
+      id: '559',
+      caption: 'whip',
+      imageUrl: 'images/flashcards/559-whip.png'
+    },
+    {
+      id: '560',
+      caption: 'whiskers',
+      imageUrl: 'images/flashcards/560-whiskers.png'
+    },
+    {
+      id: '561',
+      caption: 'wheel',
+      imageUrl: 'images/flashcards/561-wheel.png'
+    },
+
+    // Project: Christmas
+    {
+      id: '562',
+      caption: 'Santa Claus',
+      imageUrl: 'images/flashcards/562-santa-claus.png'
+    },
+    {
+      id: '563',
+      caption: 'Christmas tree',
+      imageUrl: 'images/flashcards/563-christmas-tree.png'
+    },
+    {
+      id: '564',
+      caption: 'reindeer',
+      imageUrl: 'images/flashcards/564-reindeer.png'
+    },
+    {
+      id: '565',
+      caption: 'snowman',
+      imageUrl: 'images/flashcards/565-snowman.png'
+    },
+    {
+      id: '566',
+      caption: 'fireplace',
+      imageUrl: 'images/flashcards/566-fireplace.png'
+    },
+    {
+      id: '567',
+      caption: 'elf',
+      imageUrl: 'images/flashcards/567-elf.png'
+    },
+    {
+      id: '568',
+      caption: 'stocking',
+      imageUrl: 'images/flashcards/568-stocking.png'
+    },
+    {
+      id: '569',
+      caption: 'ornament',
+      imageUrl: 'images/flashcards/569-ornament.png'
+    },
+    {
+      id: '570',
+      caption: 'snowflake',
+      imageUrl: 'images/flashcards/570-snowflake.png'
+    },
+    {
+      id: '571',
+      caption: 'decorate the house',
+      imageUrl: 'images/flashcards/571-decorate-the-house.png'
+    },
+    {
+      id: '572',
+      caption: 'wrap/get presents',
+      imageUrl: 'images/flashcards/572-wrap-get-presents.png'
+    },
+    {
+      id: '573',
+      caption: 'build a snowman',
+      imageUrl: 'images/flashcards/573-build-a-snowman.png'
+    },
+    {
+      id: '574',
+      caption: 'sing Christmas songs',
+      imageUrl: 'images/flashcards/574-sing-christmas-songs.png'
+    },
+    {
+      id: '575',
+      caption: 'hang the stockings',
+      imageUrl: 'images/flashcards/575-hang-the-stockings.png'
+    },
+    {
+      id: '576',
+      caption: 'write a letter to Santa',
+      imageUrl: 'images/flashcards/576-write-a-letter-to-santa.png'
     }
   ];
 
@@ -3387,6 +3514,29 @@ export class FlashcardService {
       description: 'Words with the SH consonant pattern',
       flashcardIds: ['542', '543', '544', '545', '546', '547', '548'],
       highlightPatterns: ['SH']
+    },
+    {
+      id: 'set83',
+      name: 'Consonant pattern: TH',
+      description: 'Review sounds – words with the TH consonant pattern',
+      flashcardIds: ['549', '550', '551', '552', '109', '463', '556'],
+      highlightPatterns: ['TH']
+    },
+    {
+      id: 'set84',
+      name: 'Consonant pattern: WH',
+      description: 'Review sounds – words with the WH consonant pattern',
+      flashcardIds: ['557', '422', '558', '559', '560', '561'],
+      highlightPatterns: ['WH']
+    },
+    {
+      id: 'set85',
+      name: 'Christmas',
+      description: 'Project: Christmas – holiday nouns and activities',
+      flashcardIds: [
+        '562', '479', '563', '564', '365', '565', '566', '567', '568', '113',
+        '569', '570', '571', '572', '573', '574', '575', '576'
+      ]
     },
     // {
     //   id: 'set18',
