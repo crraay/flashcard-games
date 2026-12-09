@@ -95,4 +95,71 @@ describe('FlashcardSetSelectorComponent', () => {
     expect(component.selectedFilterTags).toEqual([]);
     expect(component.filteredSets.length).toBe(4);
   });
+
+  it('shows the selected set count on the choose-a-game button', () => {
+    const button: HTMLButtonElement = fixture.nativeElement.querySelector('.start-game-button');
+    expect(button.textContent).toContain('Choose a Game (0)');
+
+    component.toggleSet('set1');
+    fixture.detectChanges();
+    expect(button.textContent).toContain('Choose a Game (1)');
+
+    component.toggleSet('set34');
+    fixture.detectChanges();
+    expect(button.textContent).toContain('Choose a Game (2)');
+  });
+
+  it('toggles selection when the set card is clicked', () => {
+    const card: HTMLElement = fixture.nativeElement.querySelector('.set-set1');
+    card.click();
+    fixture.detectChanges();
+
+    expect(component.isSetSelected('set1')).toBe(true);
+    expect(card.classList.contains('selected')).toBe(true);
+
+    card.click();
+    fixture.detectChanges();
+
+    expect(component.isSetSelected('set1')).toBe(false);
+    expect(card.classList.contains('selected')).toBe(false);
+  });
+
+  it('toggles selection when the set checkbox is clicked', () => {
+    const checkbox: HTMLInputElement = fixture.nativeElement.querySelector('#set-set1');
+    const button: HTMLButtonElement = fixture.nativeElement.querySelector('.start-game-button');
+
+    checkbox.click();
+    fixture.detectChanges();
+
+    expect(component.isSetSelected('set1')).toBe(true);
+    expect(checkbox.checked).toBe(true);
+    expect(button.textContent).toContain('Choose a Game (1)');
+
+    checkbox.click();
+    fixture.detectChanges();
+
+    expect(component.isSetSelected('set1')).toBe(false);
+    expect(checkbox.checked).toBe(false);
+    expect(button.textContent).toContain('Choose a Game (0)');
+  });
+
+  it('toggles selection when the checkbox label is clicked', () => {
+    const label: HTMLLabelElement = fixture.nativeElement.querySelector('label[for="set-set1"]');
+    const checkbox: HTMLInputElement = fixture.nativeElement.querySelector('#set-set1');
+    const card: HTMLElement = fixture.nativeElement.querySelector('.set-set1');
+
+    label.click();
+    fixture.detectChanges();
+
+    expect(component.isSetSelected('set1')).toBe(true);
+    expect(checkbox.checked).toBe(true);
+    expect(card.classList.contains('selected')).toBe(true);
+
+    label.click();
+    fixture.detectChanges();
+
+    expect(component.isSetSelected('set1')).toBe(false);
+    expect(checkbox.checked).toBe(false);
+    expect(card.classList.contains('selected')).toBe(false);
+  });
 });

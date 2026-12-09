@@ -237,6 +237,7 @@
     }
   }
 
+  &.selected .checkbox-label,
   .custom-checkbox:checked + .checkbox-label {
     background: rgba(255, 255, 255, 0.95);
     border-color: rgba(255, 255, 255, 0.95);
@@ -752,7 +753,7 @@
 
 // Set 85 - Christmas
 .set-set85 {
-  background: linear-gradient(135deg, #dc2626 0%, #166534 100%);
+  background: linear-gradient(135deg, #f87171 0%, #4ade80 100%);
 }
 
 // Set 86 - Letter Rr

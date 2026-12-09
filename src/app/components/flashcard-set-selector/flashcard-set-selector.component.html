@@ -41,7 +41,10 @@
           (change)="toggleSet(set.id)"
           [id]="'set-' + set.id"
           class="custom-checkbox">
-        <label [for]="'set-' + set.id" class="checkbox-label"></label>
+        <label
+          [for]="'set-' + set.id"
+          class="checkbox-label"
+          (click)="$event.stopPropagation()"></label>
       </div>
       <div class="set-content">
         <h2>{{ set.name }}</h2>
@@ -63,7 +66,7 @@
       (click)="continueToGames()"
       [disabled]="selectedSetIds.length === 0"
       type="button">
-      <span class="button-text">Choose a Game</span>
+      <span class="button-text">Choose a Game ({{ selectedSetIds.length }})</span>
       <span class="button-icon" *ngIf="selectedSetIds.length > 0">→</span>
     </button>
   </div>
