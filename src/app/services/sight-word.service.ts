@@ -13,7 +13,11 @@ export class SightWordService {
       sightWords: ['his', 'give', 'is'],
       sentences: [
         'I give you a muffin.',
-        'Tom is his cat.'
+        'Tom is his cat.',
+        'His cat is hungry so I give his cat a muffin.',
+        'Give his dog a bone that is big.',
+        'Is this his muffin to give?',
+        'This is his hat I give to Sam.'
       ]
     },
     {
@@ -24,7 +28,10 @@ export class SightWordService {
       sentences: [
         'The fuzzy bear is sleeping.',
         'I give him a muffin.',
-        'I want a muffin and a fizzy soda.'
+        'I want a muffin and a fizzy soda.',
+        'Give him a muffin and the soda.',
+        'Look at him, a cat, and the dog.',
+        'The frog and a bird sit with him.'
       ]
     },
     {
@@ -32,14 +39,28 @@ export class SightWordService {
       name: 'put, in',
       description: 'Sight words: put, in',
       sightWords: ['put', 'in'],
-      sentences: ['I put them in a bag.']
+      sentences: [
+        'I put them in a bag.',
+        'Put the book in the box.',
+        'Put the cat in the bag.',
+        'I put a muffin in it.',
+        'Put the hat in the chair.',
+        'Can you put it in?'
+      ]
     },
     {
       id: 'sw-has-at',
       name: 'has, at',
       description: 'Sight words: has, at',
       sightWords: ['has', 'at'],
-      sentences: ['She has lunch at the beach.']
+      sentences: [
+        'She has lunch at the beach.',
+        'Tom has a muffin at home.',
+        'Look at the muffin Tom has.',
+        'Sam has a dog at home.',
+        'She has a bag at the shop.',
+        'He has fun at the park.'
+      ]
     },
     {
       id: 'sw-give-us-the',
@@ -49,7 +70,10 @@ export class SightWordService {
       sentences: [
         'Give me a pen, please.',
         'Give us the muffin.',
-        'Give us the book.'
+        'Give us the book.',
+        'Give the cat to us.',
+        'Can you give us the bag?',
+        'Give the bone to us.'
       ]
     }
   ];

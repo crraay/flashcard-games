@@ -29,36 +29,34 @@
       <h3>Tap the sight words in the sentence!</h3>
     </div>
 
-    <div *ngIf="getCompletedSentences().length > 0" class="completed-sentences">
+    <div class="sentences" [attr.data-count]="currentSentenceIndex">
       <div
-        *ngFor="let sentence of getCompletedSentences()"
-        class="sentence-row completed">
+        *ngFor="let sentence of getVisibleSentences(); let i = index; trackBy: trackByIndex"
+        class="sentence-row"
+        [class.completed]="i < currentSentenceIndex"
+        [class.current]="i === currentSentenceIndex">
         <button
-          *ngFor="let word of sentence.words"
+          *ngFor="let word of sentence.words; let wi = index"
           class="word-button"
           [class.selected]="word.selected"
-          disabled
+          [class.disabled]="word.selected || i < currentSentenceIndex"
+          [disabled]="i < currentSentenceIndex"
+          (click)="onWordClick(word, wi)"
           type="button">
           {{ word.display }}
+          <span class="miss-emoji" *ngIf="i === currentSentenceIndex && missWordIndex === wi">😢</span>
         </button>
       </div>
     </div>
 
-    <div class="sentence-row current">
+    <div class="actions">
       <button
-        *ngFor="let word of getCurrentSentence()!.words; let i = index"
-        class="word-button"
-        [class.selected]="word.selected"
-        [class.disabled]="word.selected"
-        (click)="onWordClick(word, i)"
+        class="next-button"
+        [class.visible]="allSightWordsFound()"
+        [disabled]="!allSightWordsFound()"
+        [attr.aria-hidden]="allSightWordsFound() ? null : true"
+        (click)="nextSentence()"
         type="button">
-        {{ word.display }}
-        <span class="miss-emoji" *ngIf="missWordIndex === i">😢</span>
-      </button>
-    </div>
-
-    <div class="actions" *ngIf="allSightWordsFound()">
-      <button class="next-button" (click)="nextSentence()" type="button">
         {{ getNextButtonLabel() }}
       </button>
     </div>

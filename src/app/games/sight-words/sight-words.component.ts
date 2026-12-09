@@ -105,8 +105,12 @@ export class SightWordsComponent implements OnInit, OnDestroy {
     return null;
   }
 
-  getCompletedSentences(): SentenceState[] {
-    return this.sentences.slice(0, this.currentSentenceIndex);
+  getVisibleSentences(): SentenceState[] {
+    return this.sentences.slice(0, this.currentSentenceIndex + 1);
+  }
+
+  trackByIndex(index: number): number {
+    return index;
   }
 
   onWordClick(word: SentenceWord, index: number): void {
