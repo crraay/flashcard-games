@@ -1,0 +1,349 @@
+.letter-matching-container {
+  position: relative;
+  padding: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  min-height: 600px;
+
+  &.play-active {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    min-height: 0;
+    max-height: 100vh;
+    overflow: hidden;
+    padding: 4.25rem 1.5rem 1rem;
+  }
+}
+
+.back-button {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.5rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  background: #4a90e2;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: #357abd;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.game-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.play-header {
+  margin-bottom: 0;
+  flex: 0 0 auto;
+
+  .game-title {
+    font-size: 1.6rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .instruction {
+    margin-bottom: 0;
+    font-size: 1.05rem;
+  }
+}
+
+.game-title {
+  color: #039be5;
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+}
+
+.instruction {
+  font-size: 1.15rem;
+  color: #455a64;
+  margin-bottom: 0.75rem;
+}
+
+.game-stats {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #333;
+}
+
+.stat {
+  padding: 0.5rem 1rem;
+  background: #e1f5fe;
+  border-radius: 10px;
+}
+
+.picker-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.secondary-button {
+  padding: 0.55rem 1.25rem;
+  font-size: 1rem;
+  font-weight: bold;
+  background: white;
+  color: #039be5;
+  border: 2px solid #039be5;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: #039be5;
+    color: white;
+  }
+}
+
+.letter-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.letter-chip {
+  padding: 1rem 1.25rem;
+  font-size: 1.8rem;
+  font-weight: bold;
+  background: white;
+  color: #4a90e2;
+  border: 3px solid #4a90e2;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  min-width: 72px;
+  min-height: 72px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+
+  &:hover:not(.matched):not(.play-tile):not(.selected) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(74, 144, 226, 0.35);
+  }
+
+  &.selected {
+    background: #4a90e2;
+    color: white;
+    box-shadow: 0 4px 14px rgba(74, 144, 226, 0.45);
+  }
+
+  &.matched {
+    cursor: default;
+    background: #e1f5fe;
+    border-color: #039be5;
+    color: #01579b;
+    min-width: 64px;
+    min-height: 56px;
+    padding: 0.6rem 0.9rem;
+    font-size: 1.4rem;
+  }
+
+  &.play-tile {
+    position: absolute;
+    cursor: grab;
+    touch-action: none;
+    opacity: 0;
+    transition: none;
+
+    &.cdk-drag-dragging {
+      cursor: grabbing;
+      box-shadow: 0 8px 20px rgba(3, 155, 229, 0.4);
+    }
+
+    &.separating {
+      transition: left 0.3s ease, top 0.3s ease;
+    }
+  }
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+  padding: 1rem 0 2rem;
+  position: sticky;
+  bottom: 1rem;
+  z-index: 50;
+}
+
+.next-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.1rem 3rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #039be5 0%, #01579b 100%);
+  color: white;
+  border: none;
+  border-radius: 35px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(3, 155, 229, 0.4);
+  transition: all 0.3s ease;
+
+  .button-icon {
+    font-size: 1.4rem;
+  }
+
+  &:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(3, 155, 229, 0.5);
+  }
+
+  &:disabled {
+    background: linear-gradient(135deg, #bdc3c7 0%, #95a5a6 100%);
+    cursor: not-allowed;
+    box-shadow: none;
+    opacity: 0.65;
+    transform: none;
+  }
+}
+
+.play-phase {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1;
+  min-height: 0;
+}
+
+.matched-tray {
+  width: 100%;
+  flex: 0 0 auto;
+  padding: 0.65rem 1.1rem 0.75rem;
+  background: #e1f5fe;
+  border: 3px solid #81d4fa;
+  border-radius: 15px;
+
+  .tray-label {
+    font-size: 0.95rem;
+    font-weight: bold;
+    color: #0277bd;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.4rem;
+  }
+
+  .tray-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    min-height: 56px;
+  }
+}
+
+.play-area {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  background: #f5fbff;
+  border: 3px dashed #81d4fa;
+  border-radius: 16px;
+  overflow: hidden;
+
+  &.ready .play-tile {
+    opacity: 1;
+  }
+}
+
+.miss-emoji {
+  position: absolute;
+  z-index: 50;
+  transform: translate(-50%, -50%);
+  font-size: 1.8rem;
+  line-height: 1;
+  pointer-events: none;
+  animation: miss-pop 0.6s ease;
+}
+
+@keyframes miss-pop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+
+  30% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.2);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -80%) scale(1);
+  }
+}
+
+.flying-chip {
+  position: fixed;
+  z-index: 200;
+  pointer-events: none;
+  margin: 0;
+  box-sizing: border-box;
+  transform-origin: top left;
+  transition: transform 0.45s ease;
+}
+
+@media (max-width: 768px) {
+  .letter-matching-container {
+    padding: 1rem;
+
+    &.play-active {
+      padding: 3.5rem 0.75rem 0.75rem;
+    }
+  }
+
+  .game-title {
+    font-size: 1.5rem;
+  }
+
+  .play-header .game-title {
+    font-size: 1.35rem;
+  }
+
+  .letter-chip {
+    padding: 0.75rem 1rem;
+    font-size: 1.5rem;
+    min-width: 56px;
+    min-height: 56px;
+  }
+
+  .back-button {
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    top: 0.5rem;
+    left: 0.5rem;
+  }
+
+  .next-button {
+    padding: 0.9rem 2.25rem;
+    font-size: 1.15rem;
+  }
+}

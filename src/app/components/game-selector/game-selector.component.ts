@@ -110,6 +110,12 @@ export class GameSelectorComponent implements OnInit {
       name: 'Sight Words Hunting',
       description: 'Hunt for sight words hidden among other words in the pool',
       imagePath: 'images/games/sight-words-hunting.png'
+    },
+    {
+      id: 'letter-matching',
+      name: 'Letter Matching',
+      description: 'Match capital letters with their lowercase partners',
+      imagePath: 'images/games/letter-matching.png'
     }
   ];
 

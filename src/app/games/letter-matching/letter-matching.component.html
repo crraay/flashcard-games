@@ -1,0 +1,101 @@
+<div class="letter-matching-container" [class.play-active]="phase === 'play' && !gameComplete">
+  <button class="back-button" (click)="goBack()" type="button">
+    {{ phase === 'play' ? '← Back to Letter Selection' : '← Back to Game Selection' }}
+  </button>
+
+  <div *ngIf="phase === 'select'" class="select-phase">
+    <div class="game-header">
+      <h2 class="game-title">Letter Matching</h2>
+      <p class="instruction">Select the letters you want to match, then tap Next.</p>
+      <div class="game-stats">
+        <span class="stat">Selected: {{ selectedCount }}/26</span>
+      </div>
+    </div>
+
+    <div class="picker-actions">
+      <button class="secondary-button" (click)="selectAll()" type="button">Select all</button>
+      <button class="secondary-button" (click)="clearSelection()" type="button">Clear</button>
+    </div>
+
+    <div class="letter-grid">
+      <button
+        *ngFor="let choice of alphabet"
+        class="letter-chip"
+        [class.selected]="choice.selected"
+        (click)="toggleLetter(choice)"
+        type="button">
+        {{ choice.letter }}{{ choice.letter.toLowerCase() }}
+      </button>
+    </div>
+
+    <div class="actions">
+      <button
+        class="next-button"
+        (click)="startGame()"
+        [disabled]="selectedCount === 0"
+        type="button">
+        <span class="button-text">Next</span>
+        <span class="button-icon" *ngIf="selectedCount > 0">→</span>
+      </button>
+    </div>
+  </div>
+
+  <fg-game-completion
+    *ngIf="gameComplete"
+    title="🎉 Game Complete! 🎉"
+    [message]="getCompletionMessage()"
+    (restart)="restartGame()">
+  </fg-game-completion>
+
+  <div *ngIf="phase === 'play' && !gameComplete" class="play-phase">
+    <div class="game-header play-header">
+      <h2 class="game-title">Letter Matching</h2>
+      <p class="instruction">Drag matching letters together.</p>
+    </div>
+
+    <div class="matched-tray">
+      <div class="tray-label">Matched {{ matchedCount }}/{{ totalPairs }}</div>
+      <div #trayChips class="tray-chips">
+        <span *ngFor="let pair of matchedPairs; trackBy: trackPair" class="letter-chip matched">{{ pair }}</span>
+      </div>
+    </div>
+
+    <div #playArea class="play-area" [class.ready]="layoutReady">
+      <div
+        *ngFor="let tile of playTiles; trackBy: trackTile"
+        class="letter-chip play-tile"
+        role="button"
+        [attr.aria-label]="'Letter ' + tile.display"
+        [attr.data-tile-id]="tile.id"
+        [class.separating]="tile.separating"
+        [style.left.px]="tile.x"
+        [style.top.px]="tile.y"
+        [style.z-index]="tile.zIndex"
+        cdkDrag
+        [cdkDragBoundary]="playArea"
+        (cdkDragStarted)="onDragStarted(tile)"
+        (cdkDragEnded)="onDragEnded($event, tile)">
+        {{ tile.display }}
+      </div>
+      <span
+        *ngIf="missEmoji"
+        class="miss-emoji"
+        [style.left.px]="missEmoji.x"
+        [style.top.px]="missEmoji.y">😢</span>
+    </div>
+  </div>
+
+  <div
+    *ngFor="let fly of flyingMatches"
+    class="letter-chip matched flying-chip"
+    [class.active]="fly.active"
+    [style.left.px]="fly.startX"
+    [style.top.px]="fly.startY"
+    [style.width.px]="fly.width"
+    [style.height.px]="fly.height"
+    [style.transform]="fly.active
+      ? 'translate(' + fly.dx + 'px, ' + fly.dy + 'px) scale(' + fly.scaleX + ', ' + fly.scaleY + ')'
+      : 'translate(0, 0) scale(1, 1)'">
+    {{ fly.pair }}
+  </div>
+</div>

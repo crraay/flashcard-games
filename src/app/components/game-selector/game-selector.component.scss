@@ -165,6 +165,11 @@
   background: linear-gradient(135deg, #ff7043 0%, #bf360c 100%);
 }
 
+// Letter Matching - Sky / cerulean gradient
+.game-letter-matching {
+  background: linear-gradient(135deg, #039be5 0%, #01579b 100%);
+}
+
 @media (max-width: 768px) {
   .game-selector-container {
     padding: 0.5rem 1rem 1rem;

@@ -20,6 +20,7 @@ import { BuildAStoryComponent } from './games/build-a-story/build-a-story.compon
 import { SightWordSetSelectorComponent } from './components/sight-word-set-selector/sight-word-set-selector.component';
 import { SightWordsComponent } from './games/sight-words/sight-words.component';
 import { SightWordsHuntingComponent } from './games/sight-words-hunting/sight-words-hunting.component';
+import { LetterMatchingComponent } from './games/letter-matching/letter-matching.component';
 
 export const routes: Routes = [
   {
@@ -110,6 +111,10 @@ export const routes: Routes = [
   {
     path: 'games/sight-words-hunting',
     component: SightWordsHuntingComponent
+  },
+  {
+    path: 'games/letter-matching',
+    component: LetterMatchingComponent
   },
   {
     path: '**',
