@@ -89,7 +89,7 @@ export class PrizeService {
     {
       id: '17',
       caption: 'Doraemon',
-      imageUrl: 'https://upload.wikimedia.org/wikipedia/en/b/bd/Doraemon_character.png'
+      imageUrl: 'https://thepeppystore.in/cdn/shop/files/Doraemon_Magic_Expression_Toy_Fun_Mini_Gadget_Set_for_Kids2.jpg?v=1781069673&width=2048'
     },
     {
       id: '18',
@@ -158,8 +158,8 @@ export class PrizeService {
     },
     {
       id: '31',
-      caption: 'Barbie',
-      imageUrl: 'https://www.mykingdom.com.vn/cdn/shop/products/hcn46_6.jpg'
+      caption: 'Barbie traveler',
+      imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3K0pdDt64D1zbnLB4euyoW58sgbDbUouh0U3wwsU3mkhz5EcmPUd8CSg&s=10'
     },
     {
       id: '32',
@@ -189,7 +189,7 @@ export class PrizeService {
     {
       id: '38',
       caption: 'Play Doh Ice Maker',
-      imageUrl: 'https://static01.galaxus.com/productimages/8/8/6/7/8/3/0/1/9/3/6/0/1/3/2/6/9/7/5/6db5b771-6fbf-49a5-97e7-b9518ac1cc97_cropped.jpg_720.jpeg'
+      imageUrl: 'https://i.pinimg.com/736x/05/25/f7/0525f7e2645bb78aaad32070a2cf32ef.jpg'
     },
     {
       id: '39',
@@ -239,9 +239,71 @@ export class PrizeService {
     {
       id: '48',
       caption: '100 Points',
-      imageUrl: 'https://thumb.ac-illust.com/41/41e2dea8364c2f22f72cc3227c4f2af8_t.jpeg'
+      imageUrl: 'images/prizes/48-100-points.png'
+    },
+    {
+      id: '49',
+      caption: '50 Points',
+      imageUrl: 'images/prizes/49-50-points.png'
+    },
+    {
+      id: '50',
+      caption: 'Treasure chest',
+      imageUrl: 'images/prizes/50-treasure-chest.png'
+    },
+    {
+      id: '51',
+      caption: '$100',
+      imageUrl: 'https://i2-vnexpress.vnecdn.net/2026/07/04/cats-1783125967-5002-1783125983.jpg?w=1200&h=675&q=100&dpr=1&fit=crop&s=bFee9FCSUdms0x7KgRvW0Q'
+    },
+    {
+      id: '52',
+      caption: 'Shark toy',
+      imageUrl: 'https://www.ikea.com/au/en/images/products/blahaj-soft-toy-shark__0710175_pe727378_s5.jpg'
+    },
+    {
+      id: '53',
+      caption: 'Poo-chi',
+      imageUrl: 'https://www.theoldrobots.com/images75/poo_chi-18.JPG'
+    },
+    {
+      id: '54',
+      caption: 'Monster high doll',
+      imageUrl: 'https://media.very.ie/i/littlewoodsireland/X4YAW_SQ1_0000000099_N_A_SLf?$pdp_300x400_x2$&fmt=jpg'
+    },
+    {
+      id: '55',
+      caption: 'Racing car toy',
+      imageUrl: 'https://supersavings.lk/wp-content/uploads/2020/09/Sports-Car-01.jpg'
+    },
+    {
+      id: '56',
+      caption: 'Markers set',
+      imageUrl: 'https://nayabazar.pk/images/products/AnpBv2y8V88EeER.webp'
+    },
+    {
+      id: '57',
+      caption: 'Diamond',
+      imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxxGqjZVno3uPHWAiQFCMwv4y-PJ8az4nz3j3kVSytR5uarCRWFXRgpoo&s=10'
+    },
+    {
+      id: '58',
+      caption: 'Emerald',
+      imageUrl: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgtxTM2xDEoLTGNFoy1GEtnY9DzAmvzj7oz3uVb3qnMwHTuSNlChKlyikdYhvdvVoHTublAURouAf7EyiFoFUT5kWLcJ0bYkx3J7zZ3BNSa5g1C8VYzuESjyy_qBhcr67CbtnQHh0-QHt0/s1600/2f8f1f29f5d4f1c7a41a8e8bbea2c6aa.jpg'
+    },
+    {
+      id: '59',
+      caption: 'Ruby',
+      imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnm6pOIvjI10g7G4b-XVejqYREZuG719q4DkuhWQiW3Ask2CP8ZZnIHuFR&s=10'
+    },
+    {
+      id: '60',
+      caption: 'Sapphire',
+      imageUrl: 'https://cdn11.bigcommerce.com/s-decgrggq54/images/stencil/500x659/products/131007/155178/155178__44080.1678227508.jpg?c=1'
     }
   ];
+
+  private shownPrizeIds = new Set<string>();
 
   constructor() { }
 
@@ -250,7 +312,14 @@ export class PrizeService {
   }
 
   getRandomPrize(): Prize {
-    const randomIndex = Math.floor(Math.random() * this.prizes.length);
-    return this.prizes[randomIndex];
+    if (this.shownPrizeIds.size >= this.prizes.length) {
+      this.shownPrizeIds.clear();
+    }
+
+    const remaining = this.prizes.filter(prize => !this.shownPrizeIds.has(prize.id));
+    const randomIndex = Math.floor(Math.random() * remaining.length);
+    const prize = remaining[randomIndex];
+    this.shownPrizeIds.add(prize.id);
+    return prize;
   }
 }
