@@ -139,10 +139,18 @@
   font-weight: bold;
   border-bottom: 4px solid #4a90e2;
   text-align: center;
+  border-radius: 8px 8px 0 0;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+
+  &.active {
+    background: rgba(74, 144, 226, 0.12);
+    border-bottom-width: 6px;
+  }
 
   &.correct {
     color: #4caf50;
     border-bottom-color: #4caf50;
+    background: transparent;
   }
 
   &.incorrect {
@@ -209,6 +217,14 @@
     color: white;
     border-color: #357abd;
     box-shadow: 0 4px 12px rgba(74, 144, 226, 0.4);
+  }
+
+  &.incorrect,
+  &.selected.incorrect {
+    background: #f44336;
+    color: white;
+    border-color: #c62828;
+    box-shadow: 0 4px 12px rgba(244, 67, 54, 0.35);
   }
 
   &.disabled {

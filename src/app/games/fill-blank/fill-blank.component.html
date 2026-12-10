@@ -37,9 +37,10 @@
           [class.letter]="char !== '_'"
           [class.blank]="char === '_'">
           <span *ngIf="char !== '_'">{{ char }}</span>
-          <span 
-            *ngIf="char === '_'" 
+          <span
+            *ngIf="char === '_'"
             class="blank-slot"
+            [class.active]="isCurrentBlankPosition(i)"
             [class.incorrect]="isLetterIncorrect(i)"
             [class.correct]="isLetterCorrect(i)">
             {{ getSelectedLetterForPosition(i) || '_' }}
@@ -48,18 +49,16 @@
       </div>
     </div>
 
-    <div class="letter-options-area">
-      <div
-        *ngFor="let option of getCurrentQuestion()!.blankOptions; let blankIndex = index"
-        class="blank-options-group">
-        <div class="options-label">Choose letter for position {{ blankIndex + 1 }}:</div>
+    <div class="letter-options-area" *ngIf="!showResult && getCurrentBlankOption() as currentOption">
+      <div class="blank-options-group">
+        <div class="options-label">Choose the missing letter:</div>
         <div class="options-grid">
           <button
-            *ngFor="let letter of availableLetters[option.position]; let optionIndex = index"
+            *ngFor="let letter of availableLetters[currentOption.position]"
             class="letter-option-button"
-            [class.selected]="getSelectedLetterForPosition(option.position) === letter"
-            [class.disabled]="showResult"
-            (click)="selectLetter(letter, option.position, optionIndex)"
+            [class.selected]="getSelectedLetterForPosition(currentOption.position) === letter"
+            [class.incorrect]="isLetterIncorrect(currentOption.position) && getSelectedLetterForPosition(currentOption.position) === letter"
+            (click)="selectLetter(letter, currentOption.position)"
             type="button">
             {{ letter }}
           </button>

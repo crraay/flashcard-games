@@ -31,6 +31,7 @@ export class FillBlankComponent implements OnInit {
   selectedSets: FlashcardSet[] = [];
   questions: FillBlankQuestion[] = [];
   currentQuestionIndex: number = 0;
+  currentBlankIndex: number = 0;
   score: number = 0;
   userAnswer: string[] = []; // Array to store selected letters for each blank
   availableLetters: { [position: number]: string[] } = {}; // Available letters for each blank position
@@ -143,10 +144,11 @@ export class FillBlankComponent implements OnInit {
       this.userAnswer = new Array(question.blankIndices.length).fill('');
       // Initialize available letters for each blank position
       this.availableLetters = {};
-      question.blankOptions.forEach((option, index) => {
+      question.blankOptions.forEach((option) => {
         this.availableLetters[option.position] = [...option.options];
       });
     }
+    this.currentBlankIndex = 0;
     this.showResult = false;
     this.isCorrect = false;
   }
@@ -174,21 +176,39 @@ export class FillBlankComponent implements OnInit {
     }
   }
 
-  selectLetter(letter: string, position: number, optionIndex: number): void {
+  selectLetter(letter: string, position: number): void {
     if (this.showResult) return;
 
     const question = this.getCurrentQuestion();
-    if (!question) return;
+    const currentOption = this.getCurrentBlankOption();
+    if (!question || !currentOption || currentOption.position !== position) return;
 
-    // Find the index in blankIndices for this position
     const blankIndex = question.blankIndices.indexOf(position);
     if (blankIndex === -1) return;
 
-    // Set the selected letter for this blank (allow replacing)
     this.userAnswer[blankIndex] = letter;
 
-    // Auto-check if all blanks are filled and all are correct
+    if (letter !== currentOption.correctLetter) {
+      return;
+    }
+
+    if (this.currentBlankIndex < question.blankOptions.length - 1) {
+      this.currentBlankIndex++;
+      return;
+    }
+
     this.checkIfAllCorrect();
+  }
+
+  getCurrentBlankOption(): BlankOption | null {
+    const question = this.getCurrentQuestion();
+    if (!question) return null;
+    return question.blankOptions[this.currentBlankIndex] ?? null;
+  }
+
+  isCurrentBlankPosition(position: number): boolean {
+    if (this.showResult) return false;
+    return this.getCurrentBlankOption()?.position === position;
   }
 
   checkIfAllCorrect(): void {
